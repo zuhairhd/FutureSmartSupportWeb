@@ -1,6 +1,6 @@
 <template>
   <div class="home">
-    <!-- Hero: message, one-time price, and the intro video -->
+    <!-- Hero: message and the intro video -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="grid-lines"></span></div>
       <div class="container hero-grid">
@@ -8,11 +8,6 @@
           <p class="eyebrow-pill"><span class="live-dot" aria-hidden="true"></span>{{ s.hero.eyebrow }}</p>
           <h1 id="hero-title">{{ s.hero.title1 }} <span class="grad">{{ s.hero.title2 }}</span></h1>
           <p class="hero-sub">{{ s.hero.sub }}</p>
-
-          <router-link class="price-chip" :to="{ path: '/', hash: '#offer' }" :aria-label="`${s.hero.priceLead}: ${P} ${s.currency}. ${s.hero.priceNote}`">
-            <span class="price-chip-amount"><bdi><b>{{ P }}</b> {{ s.currency }}</bdi></span>
-            <span class="price-chip-text"><b>{{ s.hero.priceLead }}</b><small><MarketingIcon name="check" :size="14" />{{ s.hero.priceNote }}</small></span>
-          </router-link>
 
           <div class="hero-actions">
             <router-link class="btn btn-primary btn-lg" :to="{ path: '/', hash: '#demo' }">{{ s.cta.demo }} <MarketingIcon name="arrow" :size="18" class="flip-rtl" /></router-link>
@@ -123,7 +118,7 @@
       </div>
     </section>
 
-    <!-- Price: launch offer and running costs -->
+    <!-- Get a quote: no prices on the site, customers get a written quote -->
     <section class="section offer" id="offer" aria-labelledby="offer-title">
       <div class="container">
         <div class="heading center light">
@@ -132,17 +127,19 @@
         </div>
 
         <div class="offer-grid">
-          <div class="price-card">
-            <p class="price"><bdi><b>{{ P }}</b><span>{{ s.currency }}</span></bdi></p>
-            <p class="price-once">{{ s.offer.once }}</p>
+          <div class="quote-card">
+            <p class="quote-text">{{ s.offer.text }}</p>
+            <p class="quote-includes">{{ s.offer.includesTitle }}</p>
             <ul class="ledger">
               <li v-for="item in s.offer.includes" :key="item">
                 <span class="ledger-mark" aria-hidden="true"><MarketingIcon name="check" :size="15" /></span>
                 <span><b>{{ item }}</b></span>
               </li>
             </ul>
-            <router-link class="btn btn-primary btn-block" :to="{ path: '/', hash: '#demo' }">{{ s.cta.demo }}</router-link>
-            <p class="fine">{{ s.offer.pay }}</p>
+            <div class="quote-actions">
+              <a class="btn btn-primary btn-block" :href="phoneLink"><MarketingIcon name="phone" :size="18" />{{ s.offer.call }} <bdi dir="ltr">{{ PHONE_DISPLAY }}</bdi></a>
+              <router-link class="btn btn-outline btn-block" :to="{ path: '/', hash: '#contact' }">{{ s.offer.request }} <MarketingIcon name="arrow" :size="17" class="flip-rtl" /></router-link>
+            </div>
           </div>
 
           <div class="plans">
@@ -185,6 +182,63 @@
             <span class="icon-tile warn"><MarketingIcon :name="l.icon" :size="22" /></span>
             <div><h3>{{ l.title }}</h3><p>{{ l.desc }}</p></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company profile -->
+    <section class="section profile" id="company-profile" aria-labelledby="profile-title">
+      <div class="container">
+        <div class="heading">
+          <p class="kicker">{{ s.profile.eyebrow }}</p>
+          <h2 id="profile-title" class="title">{{ s.profile.title }}</h2>
+          <p class="profile-tagline">{{ s.profile.tagline }}</p>
+          <p class="lead">{{ s.profile.intro }}</p>
+        </div>
+
+        <div class="profile-pair">
+          <article class="profile-block">
+            <h3>{{ s.profile.beliefTitle }}</h3>
+            <p>{{ s.profile.belief }}</p>
+          </article>
+          <article class="profile-block">
+            <h3>{{ s.profile.buildTitle }}</h3>
+            <p>{{ s.profile.build }}</p>
+          </article>
+        </div>
+
+        <ul class="facts">
+          <li v-for="(f, i) in s.profile.facts" :key="f.value" class="fact reveal" :style="{ '--d': i }">
+            <b>{{ f.value }}</b>
+            <span>{{ f.pre }}<template v-if="f.cr"><bdi dir="ltr">{{ f.cr }}</bdi>{{ f.post }}</template></span>
+          </li>
+        </ul>
+
+        <h3 class="profile-sub">{{ s.profile.howTitle }}</h3>
+        <ol class="profile-steps">
+          <li v-for="(st, i) in s.profile.steps" :key="st.title" class="profile-step">
+            <span class="flow-num" aria-hidden="true">{{ i + 1 }}</span>
+            <p><b>{{ st.title }}</b> {{ st.desc }}</p>
+          </li>
+        </ol>
+
+        <div class="profile-pair">
+          <article class="profile-block">
+            <h3>{{ s.profile.whoTitle }}</h3>
+            <p>{{ s.profile.who }}</p>
+          </article>
+          <article class="profile-block">
+            <h3>{{ s.profile.teamTitle }}</h3>
+            <ul class="team">
+              <li v-for="m in s.profile.team" :key="m.name"><b>{{ m.name }}</b>{{ lang === 'ar' ? '، ' : ', ' }}<span>{{ m.role }}</span></li>
+            </ul>
+            <p class="team-line">{{ s.profile.teamLine }}</p>
+          </article>
+        </div>
+
+        <div class="profile-download">
+          <a class="btn btn-primary btn-lg" href="/FSS_Company_Profile.pdf" target="_blank" rel="noopener" download="FSS_Company_Profile.pdf" type="application/pdf"><MarketingIcon name="download" :size="18" />{{ s.profile.download }}</a>
+          <small>{{ s.profile.downloadNote }}</small>
         </div>
       </div>
     </section>
@@ -235,7 +289,7 @@
 <script setup>
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useLanguage } from '../composables/useLanguage.js'
-import { PACKAGE, omr, phoneHref } from '../pricing.js'
+import { phoneHref } from '../offer.js'
 import { PHONE_DISPLAY, INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../constants.js'
 import messages from '../i18n/home.js'
 import MarketingIcon from '../components/MarketingIcon.vue'
@@ -249,7 +303,6 @@ const posterSrc = '/video/mojeeb-intro-poster.jpg'
 const { lang } = useLanguage()
 const s = computed(() => messages[lang.value] || messages.en)
 const phoneLink = phoneHref()
-const P = omr(PACKAGE)
 
 const videoEl = ref(null)
 const playing = ref(false)
@@ -305,14 +358,6 @@ h1 { margin: 0 0 18px; font-size: clamp(34px, 6.2vw, 62px); line-height: 1.08; l
 html[dir='rtl'] h1 { letter-spacing: 0; line-height: 1.3; font-size: clamp(30px, 3.6vw, 50px); }
 .grad { display: block; background: linear-gradient(100deg, #5ff3e8 0%, #33c7ff 55%, #8fb8ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-sub { margin: 0 0 24px; max-width: 590px; color: #c7d8e6; font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.7; }
-
-.price-chip { display: inline-flex; align-items: stretch; margin-bottom: 26px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(95,243,232,.35); background: rgba(255,255,255,.06); transition: transform .2s, border-color .2s; }
-.price-chip:hover { transform: translateY(-2px); border-color: rgba(95,243,232,.7); opacity: 1; }
-.price-chip-amount { display: grid; place-items: center; padding: 10px 18px; background: linear-gradient(135deg, #3cdbd0, #05c0b6); color: #062336; font-size: 15px; font-weight: 800; }
-.price-chip-amount b { font-size: 28px; letter-spacing: -.02em; }
-.price-chip-text { display: grid; align-content: center; padding: 8px 16px; line-height: 1.35; }
-.price-chip-text b { font-size: 15.5px; }
-.price-chip-text small { display: inline-flex; align-items: center; gap: 6px; color: #8ff0e6; font-size: 13.5px; font-weight: 700; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .btn-lg { padding: 15px 24px; font-size: 15px; }
@@ -403,17 +448,15 @@ html[dir='rtl'] .assistant-kicker { letter-spacing: 0; font-size: 14px; }
 .free-card small { color: var(--muted); }
 .free-badge { flex: none; padding: 6px 12px; border-radius: 999px; color: #fff; background: var(--teal-d); font-size: 12.5px; font-weight: 850; letter-spacing: .06em; }
 
-/* ---------- Offer ---------- */
+/* ---------- Get a quote ---------- */
 .offer { color: #fff; background: radial-gradient(900px 500px at 15% 0%, rgba(0,189,181,.18), transparent 60%), linear-gradient(180deg, var(--ink), #0a2a48); }
 .heading.light .title { color: #fff; }
 .heading.light .lead { color: #b9cddd; }
 .heading.light .kicker { color: #5ff3e8; }
 .offer-grid { display: grid; gap: 18px; align-items: start; }
-.price-card { border-radius: 26px; padding: 28px 24px; position: relative; color: var(--fg); background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.3); }
-.price { margin: 14px 0 0; color: var(--ink); line-height: 1; }
-.price b { font-size: clamp(64px, 10vw, 88px); font-weight: 900; letter-spacing: -.045em; }
-.price span { margin-inline-start: 8px; font-size: 22px; font-weight: 800; color: var(--muted); }
-.price-once { margin: 8px 0 20px; color: var(--teal-d); font-weight: 800; font-size: 16px; }
+.quote-card { border-radius: 26px; padding: 28px 24px; position: relative; color: var(--fg); background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.3); }
+.quote-text { color: var(--ink); font-size: 17px; line-height: 1.7; }
+.quote-includes { margin: 20px 0 12px; color: var(--teal-d); font-weight: 800; font-size: 15px; }
 .ledger { display: grid; gap: 12px; margin: 0 0 22px; padding: 18px 0 0; list-style: none; border-top: 1px solid var(--line); }
 .ledger li { display: flex; gap: 12px; align-items: flex-start; }
 .ledger b { display: block; font-size: 15.5px; color: var(--ink); }
@@ -421,7 +464,8 @@ html[dir='rtl'] .assistant-kicker { letter-spacing: 0; font-size: 14px; }
 .ledger-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; margin-top: 1px; }
 .ledger-mark { color: #fff; background: var(--teal-d); }
 .btn-block { width: 100%; }
-.fine { margin-top: 12px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.quote-actions { display: grid; gap: 10px; }
+.quote-actions .btn-outline { color: var(--ink); border-color: #b9d3e0; background: #fff; }
 
 .plans { display: grid; gap: 14px; }
 .plan { padding: 24px; border-radius: 22px; background: rgba(255,255,255,.05); border: 1px solid rgba(126,208,230,.2); }
@@ -443,6 +487,28 @@ html[dir='rtl'] .assistant-kicker { letter-spacing: 0; font-size: 14px; }
 .limit { display: flex; gap: 16px; padding: 22px; border-radius: 20px; background: #fffcf6; border: 1px solid #f3e3c4; }
 .limit h3 { margin: 2px 0 6px; font-size: 17px; }
 .limit p { color: var(--muted); font-size: 15px; }
+
+/* ---------- Company profile ---------- */
+.profile { background: #fff; }
+.profile-tagline { margin: 0 0 14px; color: var(--teal-d); font-size: 18px; font-weight: 800; }
+.profile-pair { display: grid; gap: 16px; margin-bottom: 16px; }
+.profile-block { padding: 26px; border-radius: 22px; background: #f8fcfe; border: 1px solid var(--line); }
+.profile-block h3 { margin-top: 0; }
+.profile-block p { color: var(--muted); line-height: 1.75; }
+.facts { display: grid; gap: 14px; margin: 0 0 40px; padding: 0; list-style: none; }
+.fact { display: grid; gap: 6px; padding: 22px 24px; border-radius: 20px; color: #fff; background: linear-gradient(120deg, var(--ink), #0e3d66 70%, #0b6670); }
+.fact b { color: #5ff3e8; font-size: 24px; font-weight: 850; }
+.fact span { color: #c8d9e6; font-size: 15px; line-height: 1.6; }
+.profile-sub { margin: 0 0 16px; font-size: 22px; }
+.profile-steps { display: grid; gap: 14px; margin: 0 0 40px; padding: 0; list-style: none; }
+.profile-step { position: relative; padding: 24px; padding-inline-end: 70px; border-radius: 20px; background: linear-gradient(180deg, #eef7fb, #f6fbfd); border: 1px solid var(--line); }
+.profile-step p { color: var(--muted); line-height: 1.7; }
+.profile-step b { color: var(--ink); }
+.team { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; color: var(--muted); }
+.team b { color: var(--ink); }
+.team-line { font-size: 14.5px; }
+.profile-download { display: grid; justify-items: center; gap: 10px; margin-top: 28px; text-align: center; }
+.profile-download small { color: var(--muted); font-size: 13px; }
 
 /* ---------- FAQ ---------- */
 .faq { background: #f6fbfd; }
@@ -479,7 +545,7 @@ html[dir='rtl'] .assistant-kicker { letter-spacing: 0; font-size: 14px; }
   .trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .problem-grid { grid-template-columns: repeat(3, 1fr); }
   .flow { grid-template-columns: repeat(2, 1fr); }
-  .box-grid, .free-row, .limits-grid { grid-template-columns: repeat(2, 1fr); }
+  .box-grid, .free-row, .limits-grid, .profile-pair { grid-template-columns: repeat(2, 1fr); }
   .who-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 960px) {
@@ -490,7 +556,8 @@ html[dir='rtl'] .assistant-kicker { letter-spacing: 0; font-size: 14px; }
   .flow-step:not(:last-child)::after { content: ''; position: absolute; top: 50px; inset-inline-end: -14px; width: 12px; height: 12px; border-top: 2px solid #9edbd8; border-inline-end: 2px solid #9edbd8; transform: rotate(45deg); }
   html[dir='rtl'] .flow-step:not(:last-child)::after { transform: rotate(-45deg); }
   .offer-grid { grid-template-columns: 1fr 1.15fr; gap: 24px; }
-  .price-card { padding: 36px; }
+  .quote-card { padding: 36px; }
+  .facts, .profile-steps { grid-template-columns: repeat(3, 1fr); }
   .assistant-grid { grid-template-columns: repeat(3, 1fr); }
   .limits-grid { grid-template-columns: repeat(3, 1fr); }
   .faq-grid { grid-template-columns: .8fr 1.4fr; gap: 48px; align-items: start; }

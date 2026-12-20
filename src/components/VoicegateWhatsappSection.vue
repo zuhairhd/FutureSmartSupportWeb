@@ -16,7 +16,7 @@
 
 <script setup>
 import { useLanguage } from '../composables/useLanguage.js'
-import { phoneHref } from '../pricing.js'
+import { phoneHref } from '../offer.js'
 
 const { t } = useLanguage()
 const phoneLink = phoneHref()

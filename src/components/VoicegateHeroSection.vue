@@ -15,12 +15,11 @@
 <script setup>
 import { computed } from 'vue'
 import { useLanguage } from '../composables/useLanguage.js'
-import { PACKAGE, PORTAL_FREE_MONTHS, omr, phoneHref } from '../pricing.js'
+import { phoneHref } from '../offer.js'
 const { lang } = useLanguage()
-const P = omr(PACKAGE), M = PORTAL_FREE_MONTHS
 const c = computed(()=>lang.value==='ar'
- ? {kicker:'Future Smart Support · مُجيب',title:'كل مكالمة فائتة',accent:'قد تعني خسارة صفقة',sub:`مُجيب يرد على عملائك ويسجّل التفاصيل لتتابع فرصك، مع نظام PBX مدمج يربط فريقك. باقة مُجيب ${P} ر.ع. دفعة واحدة، والتركيب القياسي مجاني، وبوابة الأعمال وCRM مجاناً لمدة ${M} أشهر.`,demo:'اطلب عرضاً توضيحياً',call:'اتصل بنا',badge1:'عرض لفترة محدودة',badge2:'نظام PBX مدمج مشمول',badge3:'العربية والإنجليزية'}
- : {kicker:'FUTURE SMART SUPPORT · MOJEEB',title:'Never Miss',accent:'Another Customer',sub:`Every missed call could be a lost deal. MOJEEB answers your calls 24/7, handles customer inquiries, and helps your business grow — in Arabic and English. MOJEEB package: OMR ${P} one-time, standard installation free, Business Portal and CRM free for ${M} months.`,demo:'Request a Demo',call:'Call us',badge1:'Limited-time offer',badge2:'Built-in PBX included',badge3:'Arabic & English'})
+ ? {kicker:'Future Smart Support · مُجيب',title:'كل مكالمة فائتة',accent:'قد تعني خسارة صفقة',sub:`مُجيب يرد على عملائك ويسجّل التفاصيل لتتابع فرصك، مع نظام PBX مدمج يربط فريقك. اطلب عرض سعر مكتوباً لعملك.`,demo:'اطلب عرضاً توضيحياً',call:'اتصل بنا',badge1:'عرض سعر مكتوب',badge2:'نظام PBX مدمج مشمول',badge3:'العربية والإنجليزية'}
+ : {kicker:'FUTURE SMART SUPPORT · MOJEEB',title:'Never Miss',accent:'Another Customer',sub:`Every missed call could be a lost deal. MOJEEB answers your calls 24/7, handles customer inquiries, and helps your business grow — in Arabic and English. Ask us for a written quote for your business.`,demo:'Request a Demo',call:'Call us',badge1:'Written quote',badge2:'Built-in PBX included',badge3:'Arabic & English'})
 </script>
 <style scoped>
 .vg-hero { padding:92px 0 82px; background:radial-gradient(circle at 76% 7%,#174e70,transparent 40%),linear-gradient(125deg,#061b30,#103a57) !important; color:#fff; border-bottom:4px solid #1ad1c7; }

@@ -11,6 +11,7 @@
         <router-link :to="{path:'/',hash:'#box'}" @click="closeMenu">{{ c.pkg }}</router-link>
         <router-link :to="{path:'/',hash:'#offer'}" @click="closeMenu">{{ c.offer }}</router-link>
         <router-link :to="{path:'/',hash:'#who'}" @click="closeMenu">{{ c.who }}</router-link>
+        <router-link :to="{path:'/',hash:'#company-profile'}" @click="closeMenu">{{ c.profile }}</router-link>
         <router-link :to="{path:'/',hash:'#faq'}" @click="closeMenu">{{ c.faq }}</router-link>
         <router-link class="header-demo" :to="{path: route.path === '/voicegate-demo' ? '/voicegate-demo' : '/', hash:'#demo'}" @click="closeMenu">{{ c.demo }}</router-link>
       </nav>
@@ -36,8 +37,8 @@ const route = useRoute()
 const menuOpen = ref(false)
 const scrolled = ref(false)
 const c = computed(() => lang.value === 'ar'
-  ? {skip:'انتقل إلى المحتوى',product:'مُجيب',navLabel:'القائمة الرئيسية',who:'لمن مُجيب',pkg:'ماذا تحصل',how:'كيف يعمل',offer:'السعر',faq:'الأسئلة الشائعة',demo:'اطلب عرضًا توضيحيًا',switchLabel:'Switch language to English',switchText:'English',menu:'فتح القائمة'}
-  : {skip:'Skip to content',product:'MOJEEB',navLabel:'Main navigation',who:'Who it’s for',pkg:'In the box',how:'How it works',offer:'Price',faq:'FAQ',demo:'Request a Demo',switchLabel:'التبديل إلى العربية',switchText:'العربية',menu:'Toggle navigation'})
+  ? {skip:'انتقل إلى المحتوى',product:'مُجيب',navLabel:'القائمة الرئيسية',who:'لمن مُجيب',pkg:'ماذا تحصل',how:'كيف يعمل',offer:'اطلب عرض سعر',profile:'ملف الشركة',faq:'الأسئلة الشائعة',demo:'اطلب عرضًا توضيحيًا',switchLabel:'Switch language to English',switchText:'English',menu:'فتح القائمة'}
+  : {skip:'Skip to content',product:'MOJEEB',navLabel:'Main navigation',who:'Who it’s for',pkg:'In the box',how:'How it works',offer:'Get a quote',profile:'Company profile',faq:'FAQ',demo:'Request a Demo',switchLabel:'التبديل إلى العربية',switchText:'العربية',menu:'Toggle navigation'})
 function closeMenu() { menuOpen.value = false }
 function toggleLanguage() { setLang(lang.value === 'ar' ? 'en' : 'ar'); closeMenu() }
 function onScroll() { scrolled.value = window.scrollY > 8 }
