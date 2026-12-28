@@ -93,6 +93,28 @@
       </div>
     </section>
 
+    <!-- MOJEEB in action: the illustrative customer story video -->
+    <section class="section story" id="in-action" aria-labelledby="story-title">
+      <div class="container">
+        <div class="heading center light">
+          <p class="kicker">{{ s.story.eyebrow }}</p>
+          <h2 id="story-title" class="title">{{ s.story.title }}</h2>
+          <p class="lead">{{ s.story.lead }}</p>
+        </div>
+        <figure class="video-card story-card" :aria-label="s.story.title">
+          <div class="video-frame">
+            <video ref="storyEl" class="video" :src="storySrc" :poster="storyPosterSrc" preload="none" playsinline
+                   :controls="storyPlaying" @play="storyPlaying = true" @ended="storyPlaying = false" :aria-label="s.story.title"></video>
+            <button v-if="!storyPlaying" type="button" class="video-play" @click="playStory" :aria-label="s.story.play">
+              <span class="play-ring" aria-hidden="true"><MarketingIcon name="play" :size="30" /></span>
+              <span class="play-text"><small>{{ s.story.eyebrow }}</small><b>{{ s.story.title }}</b></span>
+            </button>
+          </div>
+          <figcaption class="video-caption"><MarketingIcon name="play" :size="12" />{{ s.story.caption }}</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- What's in the box -->
     <section class="section box" id="box" aria-labelledby="box-title">
       <span id="package" class="anchor" aria-hidden="true"></span>
@@ -296,9 +318,11 @@ import MarketingIcon from '../components/MarketingIcon.vue'
 import ContactSection from '../components/ContactSection.vue'
 import VoicegateDemoSection from '../components/VoicegateDemoSection.vue'
 
-// The intro video is served as-is from public/video (Vite copies public/ into dist/).
+// The videos are served as-is from public/video (Vite copies public/ into dist/).
 const videoSrc = '/video/mojeeb-intro.mp4'
 const posterSrc = '/video/mojeeb-intro-poster.jpg'
+const storySrc = '/video/mojeeb-customer-story.mp4'
+const storyPosterSrc = '/video/mojeeb-customer-story-poster.jpg'
 
 const { lang } = useLanguage()
 const s = computed(() => messages[lang.value] || messages.en)
@@ -306,14 +330,18 @@ const phoneLink = phoneHref()
 
 const videoEl = ref(null)
 const playing = ref(false)
-function playVideo() {
-  playing.value = true
-  const v = videoEl.value
+const storyEl = ref(null)
+const storyPlaying = ref(false)
+function startVideo(el, state) {
+  state.value = true
+  const v = el.value
   if (!v) return
   const p = v.play()
   if (p && p.catch) p.catch(() => { /* autoplay refused: native controls are now shown */ })
   v.focus()
 }
+const playVideo = () => startVideo(videoEl, playing)
+const playStory = () => startVideo(storyEl, storyPlaying)
 
 const stickyVisible = ref(false)
 let observer, revealer
@@ -418,6 +446,10 @@ p { margin: 0; }
 
 /* ---------- How ---------- */
 .how { background: linear-gradient(180deg, #eef7fb, #f6fbfd); }
+.story { color: #fff; background: radial-gradient(900px 500px at 85% 0%, rgba(0,189,181,.16), transparent 60%), linear-gradient(180deg, var(--ink), #0a2a48); }
+.story-card { max-width: 960px; margin-inline: auto; }
+/* The heading above already names the video; on small frames the overlay text would sit under the play button. */
+@media (max-width: 719px) { .story-card .play-text { display: none; } }
 .flow { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .flow-step { position: relative; padding: 26px; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(13,52,82,.05); }
 .flow-step p { color: var(--muted); }

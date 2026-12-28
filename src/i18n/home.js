@@ -54,6 +54,13 @@ export default {
         },
       ],
     },
+    story: {
+      eyebrow: 'MOJEEB in action',
+      title: 'See how MOJEEB answers when nobody can',
+      lead: 'An illustrative story of a busy day, a call nobody could take, and how MOJEEB makes sure no caller is left unanswered.',
+      play: 'Play the MOJEEB story video',
+      caption: 'Illustrative story with actors · 2 min 12 sec',
+    },
     how: {
       eyebrow: 'How it works',
       title: 'From ring to follow-up, without lifting a finger.',
@@ -229,6 +236,13 @@ export default {
           note: 'الاتصال اليومي اختياري ويستهلك من دقائق الذكاء الاصطناعي.',
         },
       ],
+    },
+    story: {
+      eyebrow: 'مُجيب في العمل',
+      title: 'شاهد كيف يرد مُجيب حين لا يستطيع أحد',
+      lead: 'قصة توضيحية عن يوم مزدحم، ومكالمة لم يستطع أحد الرد عليها، وكيف يضمن مُجيب ألا يبقى أي متصل دون رد.',
+      play: 'تشغيل فيديو قصة مُجيب',
+      caption: 'قصة توضيحية بممثلين · دقيقتان و12 ثانية',
     },
     how: {
       eyebrow: 'كيف يعمل',
