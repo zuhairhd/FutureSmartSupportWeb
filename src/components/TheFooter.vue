@@ -9,6 +9,7 @@
         <router-link :to="{path:'/',hash:'#offer'}">{{ c.offer }}</router-link>
         <router-link :to="{path:'/',hash:'#how'}">{{ c.benefits }}</router-link>
         <router-link :to="{path:'/',hash:'#box'}">{{ c.pbx }}</router-link>
+        <router-link :to="{path:'/',hash:'#company-profile'}">{{ c.profile }}</router-link>
         <router-link :to="{path:'/',hash:'#faq'}">{{ c.faq }}</router-link>
         <router-link :to="{path:'/',hash:'#demo'}">{{ c.demo }}</router-link>
         <router-link to="/voicegate-demo">{{ c.mojebPage }}</router-link>
@@ -31,15 +32,15 @@
 <script setup>
 import { computed } from 'vue'
 import { useLanguage } from '../composables/useLanguage.js'
-import { phoneHref } from '../pricing.js'
+import { phoneHref } from '../offer.js'
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../constants.js'
 import MarketingIcon from './MarketingIcon.vue'
 import logoUrl from '../../assets/FSS_Logo_light.png'
 const { lang } = useLanguage()
 const year = new Date().getFullYear()
 const c = computed(() => lang.value === 'ar'
-  ? {instagram:'تابعنا على إنستغرام (يفتح في نافذة جديدة)',tagline:'مُجيب · مساعد صوتي ذكي ونظام PBX مدمج',description:'أشخاص. تقنية. غدٌ أذكى. من أجل عُمان أذكى.',explore:'استكشف',faq:'الأسئلة الشائعة',offer:'العرض',benefits:'كيف يعمل',pbx:'ماذا تحصل',demo:'اطلب عرضًا توضيحيًا',mojebPage:'صفحة العرض التوضيحي',booklet:'تحميل كتيّب مُجيب (PDF)',contactForm:'نموذج التواصل',phone:'هاتف',contact:'تواصل معنا',location:'مسقط، سلطنة عُمان',rights:'جميع الحقوق محفوظة.',privacy:'الخصوصية',terms:'الشروط والأحكام',legal:'الروابط القانونية'}
-  : {instagram:'Follow us on Instagram (opens in a new tab)',tagline:'MOJEEB · AI voice assistant + built-in PBX',description:'People. Technology. A Smarter Tomorrow. For a Smarter Oman.',explore:'Explore',faq:'FAQ',offer:'The offer',benefits:'How it works',pbx:'What’s in the box',demo:'Request a Demo',mojebPage:'MOJEEB demo page',booklet:'Download MOJEEB booklet (PDF, Arabic)',contactForm:'Contact form',phone:'Phone',contact:'Get in touch',location:'Muscat, Sultanate of Oman',rights:'All rights reserved.',privacy:'Privacy',terms:'Terms',legal:'Legal links'})
+  ? {instagram:'تابعنا على إنستغرام (يفتح في نافذة جديدة)',tagline:'مُجيب · مساعد صوتي ذكي ونظام PBX مدمج',description:'أشخاص. تقنية. غدٌ أذكى. من أجل عُمان أذكى.',explore:'استكشف',faq:'الأسئلة الشائعة',offer:'اطلب عرض سعر',profile:'ملف الشركة',benefits:'كيف يعمل',pbx:'ماذا تحصل',demo:'اطلب عرضًا توضيحيًا',mojebPage:'صفحة العرض التوضيحي',booklet:'تحميل كتيّب مُجيب (PDF)',contactForm:'نموذج التواصل',phone:'هاتف',contact:'تواصل معنا',location:'مسقط، سلطنة عُمان',rights:'جميع الحقوق محفوظة.',privacy:'الخصوصية',terms:'الشروط والأحكام',legal:'الروابط القانونية'}
+  : {instagram:'Follow us on Instagram (opens in a new tab)',tagline:'MOJEEB · AI voice assistant + built-in PBX',description:'People. Technology. A Smarter Tomorrow. For a Smarter Oman.',explore:'Explore',faq:'FAQ',offer:'Get a quote',profile:'Company profile',benefits:'How it works',pbx:'What’s in the box',demo:'Request a Demo',mojebPage:'MOJEEB demo page',booklet:'Download MOJEEB booklet (PDF, Arabic)',contactForm:'Contact form',phone:'Phone',contact:'Get in touch',location:'Muscat, Sultanate of Oman',rights:'All rights reserved.',privacy:'Privacy',terms:'Terms',legal:'Legal links'})
 </script>
 <style scoped>
 .fss-footer { background:#05192e; color:#fff; padding:57px 0 21px; }

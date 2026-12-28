@@ -6,8 +6,7 @@
         <h2 class="section-title">{{ t('voicegateDemo.demo.title') }}</h2>
         <p class="vg-demo-text">{{ t('voicegateDemo.demo.text') }}</p>
         <div class="vg-offer-note">
-          <span class="vg-offer-price" dir="ltr">{{ omr(PACKAGE) }} <small>{{ lang === 'ar' ? 'ر.ع' : 'OMR' }}</small></span>
-          <span>{{ lang === 'ar' ? `عرض الإطلاق · باقة مُجيب · التركيب القياسي مجاني · بوابة الأعمال وCRM مجاناً لمدة ${PORTAL_FREE_MONTHS} أشهر` : `Launch offer · MOJEEB package · Standard installation free · Business Portal and CRM free for ${PORTAL_FREE_MONTHS} months` }}</span>
+          <span>{{ lang === 'ar' ? 'باقة مُجيب · عرض سعر مكتوب لعملك قبل أي تركيب' : 'MOJEEB package · A written quote for your business before anything is installed' }}</span>
         </div>
         <p class="vg-demo-support">{{ lang === 'ar' ? 'للاستفسار الفوري اتصل بنا، وسيرد عليك مُجيب.' : 'For an immediate enquiry, call us. Mojeeb answers.' }}</p>
         <a :href="phoneHref()" class="btn btn-ghost vg-wa">
@@ -76,7 +75,7 @@
 import { ref, nextTick } from 'vue'
 import { useLanguage } from '../composables/useLanguage.js'
 import { useContactSubmit, formError, EMAIL_RE } from '../composables/useContactSubmit.js'
-import { PACKAGE, PORTAL_FREE_MONTHS, omr, phoneHref } from '../pricing.js'
+import { phoneHref } from '../offer.js'
 import MarketingIcon from './MarketingIcon.vue'
 
 const { t, lang } = useLanguage()
@@ -116,7 +115,7 @@ async function handleSubmit() {
     name: f.name,
     email: f.email,
     company: f.company,
-    message: `MOJEEB demo request (pre-launch; OMR ${omr(PACKAGE)} MOJEEB package, standard installation free, ${PORTAL_FREE_MONTHS} months free Business Portal and CRM)\nPhone: ${f.phone}\nBusiness type: ${f.businessType}\nMessage: ${f.message || '-'}`,
+    message: `MOJEEB demo request (pre-launch; quote requested)\nPhone: ${f.phone}\nBusiness type: ${f.businessType}\nMessage: ${f.message || '-'}`,
     website: f.website,
     language: lang.value,
     source: 'marketing_website',
@@ -147,8 +146,6 @@ function reset() { form.value = blank(); errors.value = {}; submitted.value = fa
 .vg-demo-copy { padding-top:24px; }
 .vg-demo-text { color:var(--muted); font-size:16px; line-height:1.8; margin:0 0 22px; }
 .vg-offer-note { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:14px 18px; border-radius:16px; background:linear-gradient(130deg,#009f9f,#08678c); color:#e4fffd; font-size:13px; font-weight:700; margin-bottom:22px; }
-.vg-offer-price { font-size:30px; font-weight:900; color:#fff; letter-spacing:-.02em; line-height:1; }
-.vg-offer-price small { font-size:14px; font-weight:800; }
 .vg-demo-support { font-size:13px; color:var(--muted); margin:0 0 14px; }
 .vg-wa { gap:8px; color:#0b6b52; border-color:#9fd9c5; background:#fff; }
 .form-card { padding:32px; }

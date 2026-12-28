@@ -37,6 +37,7 @@
     <g v-else-if="name === 'bag'"><path d="M5 7h14l-1 14H6Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></g>
     <g v-else-if="name === 'calendar'"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></g>
     <g v-else-if="name === 'line'"><path d="M22 16.5v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.2 18 19.5 19.5 0 0 1 5 11.8 19.8 19.8 0 0 1 1.5 3.18 2 2 0 0 1 3.5 1h3a2 2 0 0 1 2 1.72c.13.96.37 1.91.7 2.81a2 2 0 0 1-.45 2.11L7.5 8.9a16 16 0 0 0 7.6 7.6l1.26-1.25a2 2 0 0 1 2.11-.45c.9.33 1.85.57 2.81.7A2 2 0 0 1 22 16.5Z"/><path d="M15 3h6M15 7h4"/></g>
+    <g v-else-if="name === 'download'"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></g>
   </svg>
 </template>
 <script setup>

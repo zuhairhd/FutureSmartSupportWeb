@@ -1,10 +1,10 @@
-import { PACKAGE, INSTALLATION, PORTAL_FREE_MONTHS, PORTAL_MONTHLY, AI_PLAN_MONTHLY, AI_PLAN_MINUTES, PRICE_GUARANTEE_MONTHS, VAT, OFFER_SUMMARY, PHONES_NOTE, omr, omr3 } from '../pricing.js'
+import { PHONES_NOTE } from '../offer.js'
 
 export default {
   nav: {
     howItWorks: 'How It Works',
     features: 'Features',
-    offer: 'Pricing',
+    offer: 'Get a quote',
     industries: 'Industries',
     requestDemo: 'Book a Demo',
     switchLang: 'العربية',
@@ -172,19 +172,6 @@ export default {
     ],
   },
 
-  offer: {
-    label: 'MOJEEB + PBX Package', badge: 'Limited-time offer',
-    title: 'MOJEEB — AI voice assistant + built-in PBX',
-    price: `OMR ${omr(PACKAGE)}`, priceLabel: `One-time package price · FREE standard installation (regular price OMR ${omr(INSTALLATION)}) · ${PORTAL_FREE_MONTHS} months of portal access FREE`,
-    sub: 'The MOJEEB AI appliance (AI voice assistant with a built-in PBX), one Grandstream HT813 gateway and one IP desk phone.',
-    includesTitle: "What's included", includes: [
-      'MOJEEB AI appliance', 'Built-in PBX system',
-      'One Grandstream HT813 gateway',
-      'One IP desk phone',
-    ],
-    subscriptionNote: OFFER_SUMMARY.en,
-    ctaPrimary: 'Request a Demo', ctaSecondary: 'Contact Us',
-  },
 
   faq: {
     label: 'FAQ',
@@ -213,7 +200,7 @@ export default {
       },
       {
         q: 'Can Mojeeb AI work across multiple branches?',
-        a: "Yes. Multi-branch deployment is supported. Each branch can have its own local AI server with its own business configuration, all accessible from a unified cloud dashboard. Contact us for multi-location setup and pricing.",
+        a: "Yes. Multi-branch deployment is supported. Each branch can have its own local AI server with its own business configuration, all accessible from a unified cloud dashboard. Contact us for multi-location setup and a quote.",
       },
       {
         q: 'Can it answer questions about my business?',
@@ -236,8 +223,8 @@ export default {
         a: "No. Mojeeb AI includes a local AI server installed at your business. The local server handles all call processing. The cloud dashboard lets your team access call data, analytics, and recordings from anywhere.",
       },
       {
-        q: `What does the OMR ${omr(PACKAGE)} package include?`,
-        a: OFFER_SUMMARY.en,
+        q: 'What does the MOJEEB package include?',
+        a: 'The MOJEEB appliance with in-house phone system, a phone-line gateway and one IP desk phone, Arabic and English voice set up with your information, and standard installation and team training. Every customer receives a written quote before anything is installed.',
       },
     ],
   },
@@ -254,7 +241,7 @@ export default {
   contact: {
     label: 'Get in Touch',
     title: 'Send Us a Message',
-    sub: `Have a general question about MOJEEB, the OMR ${omr(PACKAGE)} MOJEEB + PBX offer or our services? Send us a message and our team will contact you as soon as possible.`,
+    sub: `Have a general question about MOJEEB, a quote for your business or our services? Send us a message and our team will contact you as soon as possible.`,
     emailLabel: 'Email us:',
     nameLabel: 'Name',
     emailFieldLabel: 'Email',
@@ -280,27 +267,27 @@ export default {
     explain: {
       label: 'How It Works',
       title: 'Your Own Appliance, With Portal Follow-up',
-      sub: `MOJEEB runs on a dedicated Ubuntu-based appliance at your premises, with the built-in PBX included in the package. The FSS portal is free for the first ${PORTAL_FREE_MONTHS} months, so your team can review calls and follow-ups remotely.`,
+      sub: `MOJEEB runs on a dedicated Ubuntu-based appliance at your premises, with the built-in PBX included in the package. With the FSS portal, your team can review calls and follow-ups remotely.`,
       localServer: {
         title: 'Mojeeb AI Appliance',
         desc: 'A physical local server installed at your workplace and connected to your compatible telephone line through the HT813 gateway. It handles your calls, business rules and common questions; AI speech and language features use connected AI services over your internet connection.',
       },
       portal: {
-        title: `FSS Portal (${PORTAL_FREE_MONTHS} months FREE)`,
-        desc: `A secure portal where your team can review calls handled by MOJEEB, see missed-call and voicemail notifications, and manage follow-up tasks. Free for the first ${PORTAL_FREE_MONTHS} months, then OMR ${omr(PORTAL_MONTHLY)} a month with remote technical support.`,
+        title: 'FSS Portal',
+        desc: `A secure portal where your team can review calls handled by MOJEEB, see missed-call and voicemail notifications, and manage follow-up tasks, with remote technical support.`,
       },
       points: [
         'AI-assisted call answering, including outside office hours',
         'Arabic and English support',
         'Works with a compatible existing line through an analog-to-SIP gateway',
         'Call handling on your own appliance',
-        `Call activity and follow-up in the FSS portal (free for the first ${PORTAL_FREE_MONTHS} months)`,
+        'Call activity and follow-up in the FSS portal',
       ],
     },
     demo: {
       label: 'Request a Demo',
       title: 'See MOJEEB Working for Your Business',
-      text: `MOJEEB is in pre-launch. Request a live demonstration of the OMR ${omr(PACKAGE)} MOJEEB + PBX package, with standard installation free and the Business Portal and CRM free for ${PORTAL_FREE_MONTHS} months. AI plan: OMR ${omr(AI_PLAN_MONTHLY)} a month for ${AI_PLAN_MINUTES} minutes, or use your own AI account. Orders and delivery dates are confirmed in writing at launch, and no free trial is currently available.`,
+      text: `MOJEEB is in pre-launch. Request a live demonstration of the MOJEEB + PBX package and a written quote for your business. Orders and delivery dates are confirmed in writing at launch, and no free trial is currently available.`,
       nameLabel: 'Full Name',
       companyLabel: 'Company / Business Name',
       phoneLabel: 'Phone Number',
@@ -324,7 +311,7 @@ export default {
     portalPreview: {
       label: 'FSS Portal',
       title: 'Your Calls and Follow-ups in One Place',
-      sub: `With the FSS portal, free for the first ${PORTAL_FREE_MONTHS} months, your team can review calls and follow-ups from one secure portal. After that it is OMR ${omr(PORTAL_MONTHLY)} a month with remote technical support.`,
+      sub: 'With the FSS portal, your team can review calls and follow-ups from one secure portal, with remote technical support.',
       cards: [
         { icon: 'file',   title: 'Call Activity',        desc: 'Review calls handled by Mojeeb AI: caller number, time, duration and outcome.' },
         { icon: 'layout', title: 'Portal Notifications', desc: 'See missed-call and voicemail notifications when you log in.' },
@@ -439,7 +426,7 @@ export default {
 
   terms: {
     title: 'Terms of Service',
-    lastUpdated: 'Last updated: 4 November 2026',
+    lastUpdated: 'Last updated: 20 December 2026',
     intro: 'These Terms of Service ("Terms") govern your access to and use of the website, products and services provided by Future Smart Support ("FSS"). By using our services, you agree to be bound by these Terms.',
     sections: [
       {
@@ -451,12 +438,12 @@ export default {
         body: `FSS provides MOJEEB, an AI phone assistant appliance installed at the customer's premises. The current MOJEEB package includes the MOJEEB AI appliance (a physical server running Ubuntu Server, the FSS AI agent and a built-in PBX), one Grandstream HT813 analog-to-SIP gateway and one IP desk phone. ${PHONES_NOTE.en}`,
       },
       {
-        title: '3. Promotional benefits and separately priced services',
-        body: `Standard installation has a fixed price of OMR ${omr3(INSTALLATION)}. Under the current launch offer, standard installation is provided free of charge, and the Business Portal and CRM are free for the first ${PORTAL_FREE_MONTHS} months. After the free period the Business Portal costs OMR ${omr(PORTAL_MONTHLY)} a month, including remote technical support; it continues only if the customer chooses to keep it, and the on-site dashboard on the MOJEEB appliance remains available without a subscription. Staff-phone ringing, transfer, voicemail and the call log work without a subscription. There is no recurring licence fee to FSS for the MOJEEB appliance. Standard installation requires an operational local network (LAN) and a compatible ADSL internet connection. The following are not included in the package price and are provided only when separately agreed: additional IP phones; the Business Portal after the free period; AI conversations, which require either the FSS AI plan (OMR ${omr(AI_PLAN_MONTHLY)} a month for ${AI_PLAN_MINUTES} minutes) or the customer's own AI account, whose charges the customer pays directly to the AI provider; and network, cabling, internet or other non-standard installation work, which requires a separate quotation.`,
+        title: '3. Optional and separately quoted services',
+        body: "Staff-phone ringing, transfer, voicemail, the call log and the on-site dashboard on the MOJEEB appliance work without a subscription. There is no recurring licence fee to FSS for the MOJEEB appliance. Standard installation requires an operational local network (LAN) and a compatible ADSL internet connection. The following are provided only when separately agreed in writing: additional IP phones; the Business Portal and CRM, which include remote technical support; AI conversations, which require either the FSS AI plan or the customer's own AI account, whose charges the customer pays directly to the AI provider; and network, cabling, internet or other non-standard installation work.",
       },
       {
-        title: '4. Prices and taxes',
-        body: `Advertised prices are in Omani Rials. The MOJEEB package is OMR ${omr3(PACKAGE)}. Payment is 50% on order and 50% once MOJEEB works at the customer's site. Launch-offer prices are guaranteed for ${PRICE_GUARANTEE_MONTHS} months from installation. ${VAT.en.statement} ${VAT.en.detail} Final availability, compatibility, delivery, price, scope and any non-standard work are confirmed in writing.`,
+        title: '4. Quotations',
+        body: "FSS gives every customer a written quote before anything is installed. Availability, compatibility, delivery, price, scope, payment terms, applicable taxes and any non-standard work are confirmed in that written quote and the invoice.",
       },
       {
         title: '5. Software licence and ongoing charges',
