@@ -1,18 +1,21 @@
 import { ref } from 'vue'
 
-export const CONTACT_API_URL = 'https://api.futuresmartsupport.com/api/v1/public/contact/'
+// VITE_PUBLIC_API_BASE overrides the API host for local testing only (e.g. http://127.0.0.1:8000).
+const API_BASE = import.meta.env.VITE_PUBLIC_API_BASE || 'https://api.futuresmartsupport.com'
+export const CONTACT_API_URL = `${API_BASE}/api/v1/public/contact/`
+export const FEEDBACK_API_URL = `${API_BASE}/api/v1/public/feedback/`
 // Mirrors MIN_MESSAGE_LEN in the backend serializer (public/serializers.py).
 export const MIN_MESSAGE_LENGTH = 20
 const TIMEOUT_MS = 15000
 
 /**
- * Submits to the public contact endpoint.
+ * Submits to a public endpoint (the contact form by default, or FEEDBACK_API_URL).
  * Resolves { ok: true } only when the API returns HTTP 2xx with { success: true }.
  * Otherwise resolves { ok: false, reason } where reason is
  * 'invalid' (400, with `fields`), 'rate_limited' (429), 'network' or 'server'.
  * Never logs the payload: it contains customer personal data.
  */
-export function useContactSubmit() {
+export function useContactSubmit(url = CONTACT_API_URL) {
   const submitting = ref(false)
 
   async function submit(payload) {
@@ -21,7 +24,7 @@ export function useContactSubmit() {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
     try {
-      const res = await fetch(CONTACT_API_URL, {
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),

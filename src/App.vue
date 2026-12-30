@@ -20,6 +20,8 @@ onMounted(() => {
 watch([lang, () => route.path], ([l, path]) => {
   document.title = path === '/voicegate-demo'
     ? (l === 'ar' ? 'اطلب تجربة مُجيب | Future Smart Support' : 'Request a MOJEEB Demo | Future Smart Support')
+    : path === '/feedback'
+    ? (l === 'ar' ? 'شاركنا رأيك في مكالمتك مع مُجيب | Future Smart Support' : 'Share your feedback on your call with MOJEEB | Future Smart Support')
     : (l === 'ar' ? 'مُجيب | المساعد الهاتفي الذكي للأعمال | Future Smart Support' : 'MOJEEB | The AI Phone Assistant for Businesses | Future Smart Support')
 }, { immediate: true })
 </script>
