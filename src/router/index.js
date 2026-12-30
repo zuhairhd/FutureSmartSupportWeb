@@ -8,6 +8,7 @@ const router = createRouter({
     { path: '/voicegate-demo', component: () => import('../views/VoicegateDemoView.vue') },
     { path: '/privacy', component: () => import('../views/PrivacyView.vue') },
     { path: '/terms', component: () => import('../views/TermsView.vue') },
+    { path: '/feedback', component: () => import('../views/FeedbackView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, _from, savedPosition) {
